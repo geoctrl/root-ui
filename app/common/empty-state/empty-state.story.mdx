@@ -1,0 +1,120 @@
+import { EmptyState } from "./empty-state";
+import { Button } from "../button/button";
+import { PropsTable } from "../../components/props-table/props-table";
+import { Example } from "../../components/docs";
+
+export const meta = {
+  title: 'Empty State',
+  category: 'components',
+  order: 5
+};
+
+# Empty State
+
+Placeholder UI shown when a list, table, or section has no content.
+
+## Import
+
+```tsx
+import { EmptyState } from "root";
+```
+
+## Basic Usage
+
+<Example>
+  <EmptyState title="Nothing here yet" description="Add some items to get started." />
+</Example>
+
+```tsx
+<EmptyState title="Nothing here yet" description="Add some items to get started." />
+```
+
+## Props
+
+`<EmptyState>` accepts all HTML div attributes and the following:
+
+<PropsTable props={[
+  {
+    name: "title",
+    type: "string",
+    description: "Heading text displayed below the mascot",
+    required: true,
+  },
+  {
+    name: "description",
+    type: "string",
+    description: "Supporting detail text below the title",
+    required: false,
+  },
+  {
+    name: "mascot",
+    type: '"bored" | "dance" | "grin" | "music" | "social" | "welcome"',
+    description: "TV mascot illustration rendered above the title. Requires SVG files in /public/tv-mascot/.",
+    default: '"bored"',
+    required: false,
+  },
+  {
+    name: "action",
+    type: "ReactNode",
+    description: "Optional call-to-action rendered below the description",
+    required: false,
+  },
+  {
+    name: "size",
+    type: '"sm" | "md"',
+    description: "Controls overall spacing and type scale",
+    default: '"md"',
+    required: false,
+  },
+]} />
+
+## With Action
+
+Use the `action` prop to provide a call-to-action button.
+
+<Example>
+  <EmptyState
+    title="No results found"
+    description="Try adjusting your search or filters."
+    action={<Button intent="primary">Clear Filters</Button>}
+  />
+</Example>
+
+```tsx
+<EmptyState
+  title="No results found"
+  description="Try adjusting your search or filters."
+  action={<Button intent="primary">Clear Filters</Button>}
+/>
+```
+
+## Size
+
+Two size options for different contexts.
+
+<Example>
+  <div className="flex flex-col gap-8">
+    <EmptyState size="sm" title="Small empty state" description="Compact variant for tight spaces." />
+    <EmptyState size="md" title="Medium empty state" description="Default size for most use cases." />
+  </div>
+</Example>
+
+```tsx
+<EmptyState size="sm" title="Small empty state" description="Compact variant for tight spaces." />
+<EmptyState size="md" title="Medium empty state" description="Default size for most use cases." />
+```
+
+## Mascot
+
+The `mascot` prop selects a TV mascot illustration. Requires SVG files placed in `/public/tv-mascot/` (e.g. `bored.svg`, `dance.svg`, etc.).
+
+Available values: `"bored"`, `"dance"`, `"grin"`, `"music"`, `"social"`, `"welcome"`.
+
+```tsx
+<EmptyState mascot="welcome" title="Welcome!" description="Get started by creating your first item." />
+```
+
+## Accessibility
+
+- The mascot image is decorative and marked with `aria-hidden="true"`.
+- Use a clear, descriptive `title` to communicate the empty state to screen readers.

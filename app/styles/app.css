@@ -1,0 +1,378 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: Inter, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: Hack, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --color-grey-10: #FFFFFF;
+  --color-grey-25: #F8F9FA;
+  --color-grey-50: #F2F3F4;
+  --color-grey-75: #EBECEF;
+  --color-grey-100: #E4E6E9;
+  --color-grey-150: #D7D9DE;
+  --color-grey-200: #C9CCD3;
+  --color-grey-250: #BCC0C8;
+  --color-grey-300: #AFB3BC;
+  --color-grey-350: #A1A6B1;
+  --color-grey-400: #9499A6;
+  --color-grey-450: #868D9B;
+  --color-grey-500: #798090;
+  --color-grey-550: #6D7382;
+  --color-grey-600: #616673;
+  --color-grey-650: #555A65;
+  --color-grey-700: #494D56;
+  --color-grey-750: #3D4048;
+  --color-grey-800: #30333A;
+  --color-grey-850: #24262B;
+  --color-grey-900: #181A1D;
+  --color-grey-925: #121416;
+  --color-grey-950: #0C0D0F;
+  --color-grey-975: #060707;
+  --color-grey-990: #000000;
+
+  --color-primary-10: #ebf6ff;
+  --color-primary-25: #F9F8FB;
+  --color-primary-50: #F3F0F7;
+  --color-primary-75: #EDE9F3;
+  --color-primary-100: #E7E1EF;
+  --color-primary-150: #DBD2E7;
+  --color-primary-200: #CFC3DF;
+  --color-primary-250: #C3B4D7;
+  --color-primary-300: #B7A5CF;
+  --color-primary-350: #AB96C7;
+  --color-primary-400: #9F87BF;
+  --color-primary-450: #9378B7;
+  --color-primary-500: #8769AF;
+  --color-primary-550: #7A5F9F;
+  --color-primary-600: #6E558E;
+  --color-primary-650: #614C7E;
+  --color-primary-700: #54426D;
+  --color-primary-750: #48385D;
+  --color-primary-800: #3B2E4D;
+  --color-primary-850: #2E243C;
+  --color-primary-900: #221A2C;
+  --color-primary-925: #1A1421;
+  --color-primary-950: #110D16;
+  --color-primary-975: #09070B;
+  --color-primary-990: #001729;
+
+  --color-danger-10: #faf0f2;
+  --color-danger-25: #FFF6F6;
+  --color-danger-50: #FFECEC;
+  --color-danger-75: #FFE3E3;
+  --color-danger-100: #FFD9D9;
+  --color-danger-200: #FFA4A4;
+  --color-danger-300: #FF7B7B;
+  --color-danger-400: #FF5B5B;
+  --color-danger-500: #EF4444;
+  --color-danger-600: #CC2525;
+  --color-danger-700: #990F0F;
+  --color-danger-800: #660202;
+  --color-danger-900: #330000;
+
+  --color-warning-10: #faf5f0;
+  --color-warning-25: #FFF7F2;
+  --color-warning-50: #FFEFE6;
+  --color-warning-75: #FFE7D9;
+  --color-warning-100: #FFDFCC;
+  --color-warning-200: #FFC199;
+  --color-warning-300: #FFA566;
+  --color-warning-400: #FF8B33;
+  --color-warning-500: #F97316;
+  --color-warning-600: #CC5800;
+  --color-warning-700: #993F00;
+  --color-warning-800: #662800;
+  --color-warning-900: #331300;
+
+  --color-success-10: #f2f7f6;
+  --color-success-25: #F6FFF8;
+  --color-success-50: #ECFFF2;
+  --color-success-75: #E3FFEB;
+  --color-success-100: #D9FFE4;
+  --color-success-200: #A3FFBF;
+  --color-success-300: #6CF59C;
+  --color-success-400: #41E17C;
+  --color-success-500: #22C55E;
+  --color-success-600: #0BAE47;
+  --color-success-700: #008F32;
+  --color-success-800: #00661F;
+  --color-success-900: #00330F;
+
+  --color-info-10: #f3f1f8;
+  --color-info-25: #e7e4f1;
+  --color-info-50: #dcd6eb;
+  --color-info-75: #d0c9e4;
+  --color-info-100: #c4bbdd;
+  --color-info-200: #b9aed6;
+  --color-info-300: #ada1cf;
+  --color-info-400: #a294c7;
+  --color-info-500: #9687c0;
+  --color-info-600: #8b79b9;
+  --color-info-700: #7f6cb2;
+  --color-info-800: #745faa;
+  --color-info-900: #6852a3;
+}
+
+@layer base {
+  :root {
+    --app-header-height: 49px;
+    --app-menu-width: 280px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .shiki,
+    .shiki span {
+      color: var(--shiki-dark) !important;
+      background-color: var(--shiki-dark-bg) !important;
+      font-style: var(--shiki-dark-font-style) !important;
+      font-weight: var(--shiki-dark-font-weight) !important;
+      text-decoration: var(--shiki-dark-text-decoration) !important;
+    }
+  }
+
+  body {
+    @apply w-full bg-grey-10 text-base text-grey-900 dark:bg-grey-900 dark:text-grey-100;
+  }
+
+}
+
+@layer components {
+  .app-border {
+    @apply border-grey-990/10 dark:border-grey-10/25;
+  }
+
+  .app-border-subdued {
+    @apply border-grey-990/15 dark:border-grey-10/15;
+  }
+
+  .app-bg {
+    @apply bg-grey-10 dark:bg-grey-900;
+  }
+
+  .app-text {
+    @apply text-grey-900 dark:text-grey-100;
+  }
+
+  .app-container {
+    @apply mx-auto w-full max-w-screen-2xl;
+  }
+
+  .app-container-padding {
+    @apply mx-auto w-full max-w-screen-2xl px-4 lg:px-8;
+  }
+
+  .app-focus-none {
+    @apply shadow-none outline-none;
+  }
+
+  .app-focus {
+    @apply focus:border-grey-700 dark:focus:border-grey-400 focus:border focus:shadow-none focus:outline-none;
+  }
+
+  .app-focus-element {
+    @apply border-primary-500 pointer-events-none absolute inset-0 border-2 shadow-none outline-none;
+  }
+
+  .app-focus-element-error {
+    @apply border-danger-500 pointer-events-none absolute inset-0 border-2 shadow-none outline-none;
+  }
+
+  /*------------------------------------------
+  FORM UTILITIES
+  ------------------------------------------*/
+  /* Base structural styles */
+  .form-base {
+    @apply block w-full align-middle;
+  }
+
+  .form-border {
+    @apply border;
+  }
+
+  .form-bg {
+    @apply bg-grey-10 dark:bg-grey-100/5;
+  }
+
+  .form-focus {
+    @apply focus:shadow-none focus:outline-none focus:ring-3 transition-[box-shadow] duration-200;
+  }
+
+  /* Height utilities */
+  .form-h-sm {
+    @apply h-8;
+  }
+
+  .form-h-md {
+    @apply h-10;
+  }
+
+  .form-h-lg {
+    @apply h-12;
+  }
+
+  /* Horizontal padding utilities */
+  .form-px-sm {
+    @apply px-2.5;
+  }
+
+  .form-px-md {
+    @apply px-3;
+  }
+
+  .form-px-lg {
+    @apply px-4;
+  }
+
+  /* Border radius utilities */
+  .form-radius-sm {
+    @apply rounded-lg;
+  }
+
+  .form-radius-md {
+    @apply rounded-lg;
+  }
+
+  .form-radius-lg {
+    @apply rounded-lg;
+  }
+
+  /* Text size utilities */
+  .form-text-sm {
+    @apply text-sm;
+  }
+
+  .form-text-md {
+    /* Base text size - no override needed */
+  }
+
+  .form-text-lg {
+    @apply text-lg;
+  }
+
+  /*------------------------------------------
+  TYPOGRAPHY
+  ------------------------------------------*/
+  .typo-label {
+    @apply text-grey-990/50 dark:text-grey-10/50 mb-1 block text-xs;
+  }
+
+  .typo-label-block {
+    @apply text-grey-990/50 dark:text-grey-10/50 mb-2 block w-full text-xs;
+  }
+
+  .typo-subdued {
+    @apply text-grey-990/50 dark:text-grey-10/50;
+  }
+}
+
+.app-border {
+}
+.app-bg {
+}
+.app-text {
+}
+.app-container {
+}
+.app-container-padding {
+}
+.app-focus-none {
+}
+.app-focus {
+}
+.app-focus-element {
+}
+.app-focus-element-error {
+}
+.typo-label {
+}
+.typo-label-block {
+}
+.typo-subdued {
+}
+
+
+.docs {
+  @apply prose dark:prose-invert;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding-bottom: 120px;
+
+  &:where(h2, h3, h4):not(:where([class~="not-prose"] *)) {
+    scroll-padding-top: 2000px;
+  }
+
+  pre.shiki {
+    @apply border border-grey-990/10 dark:border-grey-10/25;
+    overflow-x: auto !important;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  pre code {
+    all: unset;
+    display: block;
+  }
+
+  pre.simple {
+    @apply rounded-[.2em] bg-primary-500/10 font-normal text-grey-900 dark:bg-primary-500/10 dark:text-grey-10;
+  }
+
+  code:not(pre code) {
+    @apply rounded-[.2em] bg-primary-500/40 px-[.2em] py-[.1em] font-normal text-grey-900 dark:bg-primary-500/40 dark:text-grey-10;
+  }
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/app/assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/app/assets/fonts/InterVariable-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "Hack";
+  src: url("/app/assets/fonts/hack-bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "Hack";
+  src: url("/app/assets/fonts/hack-regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "Hack";
+  src: url("/app/assets/fonts/hack-bold-italic.woff2") format("woff2");
+  font-weight: bold;
+  font-style: italic;
+  font-display: fallback;
+}
+
+@font-face {
+  font-family: "Hack";
+  src: url("/app/assets/fonts/hack-italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: fallback;
+}
+
+/* Remove automatic backticks from prose code elements */
+:where(code):not(:where([class~="not-prose"],[class~="not-prose"] *))::before,
+:where(code):not(:where([class~="not-prose"],[class~="not-prose"] *))::after {
+  content: none !important;
+}
